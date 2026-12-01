@@ -1,0 +1,1394 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FFFCF6">
+  <meta name="description" content="岡山 8 天 7 夜旅遊行程，包含每日行程、航班、住宿、記帳、待辦與行李清單。">
+  <title>岡山，慢慢玩。｜8 天 7 夜示範行程</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #FFFCF6;
+      --ink: #3E3A39;
+      --coral: #F2A497;
+      --yellow: #F6D27A;
+      --blue: #A8D3E6;
+      --green: #B9DAA5;
+      --white: #FFFFFF;
+      --line: 3px solid var(--ink);
+      --radius-lg: 30px;
+      --radius-md: 20px;
+      --shadow: 5px 6px 0 var(--ink);
+      --page: min(1120px, calc(100% - 32px));
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 100px; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: "Huninn", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+    button, select, input { font: inherit; color: inherit; }
+    button, select { -webkit-tap-highlight-color: transparent; }
+    a { color: inherit; text-decoration: none; }
+    svg { display: block; max-width: 100%; }
+    [hidden] { display: none !important; }
+
+    .skip-link {
+      position: fixed;
+      top: 8px;
+      left: 8px;
+      z-index: 100;
+      padding: 8px 14px;
+      border: var(--line);
+      border-radius: 999px;
+      background: var(--yellow);
+      transform: translateY(-150%);
+    }
+    .skip-link:focus { transform: translateY(0); }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 252, 246, .96);
+      border-bottom: var(--line);
+    }
+    .nav-inner {
+      width: var(--page);
+      height: 76px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .brand {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 900;
+      letter-spacing: .04em;
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border: var(--line);
+      border-radius: 50% 48% 52% 46%;
+      background: var(--yellow);
+      transform: rotate(-5deg);
+    }
+    .nav-links {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      margin-left: auto;
+      padding: 8px 2px;
+      scrollbar-width: none;
+    }
+    .nav-links::-webkit-scrollbar { display: none; }
+    .nav-links a {
+      flex: 0 0 auto;
+      padding: 6px 11px;
+      border: 2px solid transparent;
+      border-radius: 999px;
+      font-size: .9rem;
+      font-weight: 800;
+    }
+    .nav-links a:hover, .nav-links a:focus-visible {
+      border-color: var(--ink);
+      background: var(--yellow);
+      outline: none;
+    }
+
+    main { overflow: clip; }
+    .section {
+      width: var(--page);
+      margin: 0 auto;
+      padding: 72px 0;
+    }
+    .hero {
+      min-height: calc(100svh - 76px);
+      display: grid;
+      align-items: center;
+      grid-template-columns: 1fr;
+      gap: 34px;
+      padding-top: 42px;
+    }
+    .eyebrow, .demo-pill, .tiny-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      width: fit-content;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      font-weight: 900;
+      line-height: 1.2;
+    }
+    .eyebrow { padding: 8px 13px; background: var(--yellow); }
+    .demo-pill { padding: 7px 11px; background: var(--white); font-size: .82rem; }
+    .tiny-pill { padding: 4px 9px; background: var(--blue); font-size: .78rem; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      margin: 18px 0 14px;
+      font-size: clamp(3rem, 13vw, 6.8rem);
+      line-height: .98;
+      letter-spacing: -.055em;
+    }
+    .hero-subtitle {
+      max-width: 36rem;
+      margin-bottom: 22px;
+      font-size: clamp(1rem, 4vw, 1.25rem);
+      font-weight: 700;
+    }
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      max-width: 480px;
+    }
+    .count-box {
+      padding: 11px 5px 9px;
+      text-align: center;
+      border: var(--line);
+      border-radius: 18px;
+      background: var(--white);
+      box-shadow: 3px 4px 0 var(--ink);
+    }
+    .count-box strong { display: block; font-size: clamp(1.3rem, 6vw, 2rem); line-height: 1; }
+    .count-box span { font-size: .75rem; font-weight: 900; }
+    .count-note { margin: 13px 0 0; font-size: .86rem; font-weight: 800; }
+
+    .hero-art {
+      position: relative;
+      min-height: 390px;
+      display: grid;
+      place-items: center;
+      padding: 18px;
+      border: var(--line);
+      border-radius: 42px 36px 48px 34px;
+      background: var(--blue);
+      box-shadow: var(--shadow);
+    }
+    .hero-art::before, .hero-art::after {
+      content: "";
+      position: absolute;
+      border: var(--line);
+      border-radius: 50%;
+      background: var(--paper);
+    }
+    .hero-art::before { width: 28px; height: 18px; top: 24px; right: 36px; transform: rotate(8deg); }
+    .hero-art::after { width: 18px; height: 12px; top: 56px; right: 22px; transform: rotate(-5deg); }
+    .hero-svg { width: min(620px, 100%); filter: drop-shadow(3px 4px 0 rgba(62,58,57,.12)); }
+    .float-cloud { animation: drift 6s ease-in-out infinite; }
+    .sun-rays { animation: sun-pulse 4s ease-in-out infinite; transform-origin: center; }
+    .tram-move { animation: tram 5s ease-in-out infinite; transform-origin: center; }
+    .canal-wave { animation: wave 2.8s ease-in-out infinite alternate; transform-origin: center; }
+
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+    .section-heading h2 {
+      margin: 0;
+      font-size: clamp(2rem, 8vw, 3.8rem);
+      line-height: 1.08;
+      letter-spacing: -.04em;
+    }
+    .section-heading p { max-width: 30rem; margin: 0; font-weight: 700; }
+    .section-kicker { display: block; margin-bottom: 6px; font-size: .85rem; font-weight: 900; letter-spacing: .12em; }
+
+    .notice {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 22px;
+      padding: 15px 17px;
+      border: var(--line);
+      border-radius: var(--radius-md);
+      background: var(--yellow);
+      font-weight: 800;
+    }
+    .notice-icon {
+      flex: 0 0 auto;
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      border: 2px solid var(--ink);
+      border-radius: 50%;
+      background: var(--paper);
+      line-height: 1;
+    }
+
+    .flight-grid, .reservation-grid, .stay-grid, .check-grid { display: grid; gap: 18px; }
+    .flight-card, .reservation-card, .stay-card, .check-card, .tip-card {
+      position: relative;
+      padding: 22px;
+      border: var(--line);
+      border-radius: var(--radius-lg);
+      background: var(--white);
+    }
+    .flight-card:nth-child(1) { background: var(--coral); }
+    .flight-card:nth-child(2) { background: var(--green); }
+    .flight-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .flight-card h3 { margin: 12px 0 4px; font-size: 1.3rem; }
+    .route {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 10px;
+      margin: 22px 0;
+    }
+    .airport { text-align: center; }
+    .airport strong { display: block; font-size: clamp(2rem, 10vw, 3.2rem); line-height: 1; }
+    .airport small { font-weight: 900; }
+    .plane-line { min-width: 60px; text-align: center; font-size: 1.6rem; }
+    .flight-meta {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .flight-meta div { padding: 10px; border: 2px solid var(--ink); border-radius: 14px; background: var(--paper); }
+    .flight-meta span { display: block; font-size: .73rem; font-weight: 900; opacity: .78; }
+    .flight-meta strong { font-size: .95rem; }
+
+    .reservation-card:nth-child(1) { background: #fff8f5; }
+    .reservation-card:nth-child(2) { background: #f7fbf3; }
+    .reservation-card h3 { margin: 13px 0 5px; font-size: 1.35rem; }
+    .reservation-card > p { margin-bottom: 17px; font-weight: 750; }
+    .reservation-meta { display: grid; gap: 8px; }
+    .reservation-meta div {
+      display: grid;
+      grid-template-columns: 88px 1fr;
+      gap: 9px;
+      padding: 9px 11px;
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      background: var(--white);
+    }
+    .reservation-meta dt { font-weight: 900; }
+    .reservation-meta dd { margin: 0; font-weight: 750; overflow-wrap: anywhere; }
+    .reservation-code { letter-spacing: .08em; }
+
+    .day-tabs {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding: 5px 4px 12px;
+      margin: 0 -4px 20px;
+      scrollbar-width: thin;
+    }
+    .day-tab {
+      flex: 0 0 88px;
+      min-height: 78px;
+      padding: 9px 7px;
+      border: var(--line);
+      border-radius: 22px;
+      background: var(--white);
+      box-shadow: 3px 4px 0 var(--ink);
+      cursor: pointer;
+      transition: transform .15s ease, background .15s ease;
+    }
+    .day-tab span, .day-tab small { display: block; }
+    .day-tab span { font-size: .75rem; font-weight: 900; }
+    .day-tab strong { display: block; font-size: 1.15rem; }
+    .day-tab small { font-size: .72rem; }
+    .day-tab:hover { transform: translateY(-3px); }
+    .day-tab[aria-selected="true"] { background: var(--yellow); transform: translateY(-4px) rotate(-1deg); }
+    .day-tab:focus-visible { outline: 4px solid var(--blue); outline-offset: 2px; }
+
+    .itinerary-panel {
+      padding: 22px 17px 24px;
+      border: var(--line);
+      border-radius: var(--radius-lg);
+      background: var(--white);
+      box-shadow: var(--shadow);
+    }
+    .itinerary-panel.is-changing { animation: panel-pop .42s cubic-bezier(.2,.9,.3,1.4); }
+    .day-title-row { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 22px; }
+    .day-title-row h3 { margin: 0 0 3px; font-size: clamp(1.6rem, 7vw, 2.5rem); line-height: 1.15; }
+    .day-title-row p { margin: 0; font-weight: 800; }
+    .weather-note { padding: 6px 10px; border: 2px solid var(--ink); border-radius: 999px; background: var(--blue); font-size: .82rem; font-weight: 900; }
+    .timeline { position: relative; margin-left: 8px; }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      top: 8px;
+      bottom: 14px;
+      left: 61px;
+      border-left: 3px dashed var(--ink);
+      opacity: .45;
+    }
+    .timeline-item {
+      position: relative;
+      display: grid;
+      grid-template-columns: 48px 1fr;
+      gap: 30px;
+      padding-bottom: 22px;
+    }
+    .timeline-item:last-child { padding-bottom: 0; }
+    .time { padding-top: 9px; font-size: .82rem; font-weight: 900; text-align: right; white-space: nowrap; }
+    .timeline-card {
+      position: relative;
+      padding: 15px;
+      border: 2px solid var(--ink);
+      border-radius: 18px;
+      background: var(--paper);
+    }
+    .timeline-card::before {
+      content: "";
+      position: absolute;
+      width: 13px;
+      height: 13px;
+      left: -26px;
+      top: 16px;
+      border: 3px solid var(--ink);
+      border-radius: 50%;
+      background: var(--coral);
+    }
+    .timeline-card h4 { margin: 0 0 6px; font-size: 1.05rem; }
+    .timeline-card p { margin: 0; font-size: .9rem; font-weight: 650; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+    .transport-tag, .must-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 8px;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      font-size: .72rem;
+      font-weight: 900;
+      line-height: 1.35;
+    }
+    .tag-walk { background: var(--green); }
+    .tag-train { background: var(--blue); }
+    .tag-bus { background: var(--yellow); }
+    .tag-ferry { background: var(--coral); }
+    .tag-bike { background: var(--green); }
+    .tag-car { background: var(--coral); }
+    .must-tag { background: var(--coral); }
+
+    .expense-shell {
+      padding: 22px 17px 24px;
+      border: var(--line);
+      border-radius: var(--radius-lg);
+      background: var(--white);
+      box-shadow: var(--shadow);
+    }
+    .expense-tabs {
+      display: flex;
+      gap: 9px;
+      overflow-x: auto;
+      padding: 5px 4px 12px;
+      margin: 0 -4px 18px;
+      scrollbar-width: thin;
+    }
+    .expense-tab {
+      flex: 0 0 82px;
+      padding: 8px 7px;
+      border: var(--line);
+      border-radius: 19px;
+      background: var(--white);
+      box-shadow: 3px 4px 0 var(--ink);
+      font-weight: 900;
+      line-height: 1.35;
+      cursor: pointer;
+    }
+    .expense-tab span, .expense-tab small { display: block; }
+    .expense-tab small { font-size: .72rem; font-weight: 700; }
+    .expense-tab[aria-selected="true"] { background: var(--green); transform: translateY(-3px) rotate(-1deg); }
+    .expense-tab:focus-visible { outline: 4px solid var(--blue); outline-offset: 2px; }
+    .expense-summary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px; }
+    .expense-total-card {
+      padding: 13px 15px;
+      border: 2px solid var(--ink);
+      border-radius: 17px;
+      background: var(--yellow);
+    }
+    .expense-total-card:last-child { background: var(--blue); }
+    .expense-total-card span { display: block; font-size: .78rem; font-weight: 900; }
+    .expense-total-card strong { display: block; margin-top: 2px; font-size: clamp(1.25rem, 5vw, 1.8rem); line-height: 1.2; }
+    .expense-form {
+      display: grid;
+      gap: 11px;
+      margin-bottom: 18px;
+      padding: 16px;
+      border: 2px solid var(--ink);
+      border-radius: 20px;
+      background: #fffaf0;
+    }
+    .expense-field { display: grid; gap: 5px; }
+    .expense-field label { font-size: .78rem; font-weight: 900; }
+    .expense-control {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 10px;
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      background: var(--white);
+    }
+    .expense-control:focus { outline: 4px solid rgba(168, 211, 230, .75); outline-offset: 1px; }
+    .expense-add, .expense-delete {
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      background: var(--coral);
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .expense-add { min-height: 44px; padding: 9px 15px; align-self: end; }
+    .expense-add:hover, .expense-delete:hover { background: var(--yellow); }
+    .expense-table-wrap { overflow-x: auto; border: 2px solid var(--ink); border-radius: 18px; background: var(--white); }
+    .expense-table { width: 100%; min-width: 700px; border-collapse: collapse; }
+    .expense-table th, .expense-table td { padding: 10px; border-bottom: 2px solid var(--ink); text-align: left; vertical-align: middle; }
+    .expense-table th { background: var(--green); font-size: .82rem; font-weight: 900; white-space: nowrap; }
+    .expense-table tbody tr:last-child td { border-bottom: 0; }
+    .expense-table tfoot th, .expense-table tfoot td { border-top: var(--line); border-bottom: 0; background: var(--yellow); font-weight: 900; }
+    .expense-table .expense-control { min-height: 39px; padding: 6px 8px; }
+    .expense-amount { min-width: 110px; text-align: right; }
+    .expense-delete { min-height: 38px; padding: 5px 10px; background: var(--white); white-space: nowrap; }
+    .expense-empty { padding: 25px !important; text-align: center !important; font-weight: 800; color: rgba(62,58,57,.7); }
+    .expense-footer-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; }
+    .expense-save-note { margin: 0; font-size: .82rem; font-weight: 800; }
+
+    .stay-card { background: var(--green); }
+    .stay-card h3 { margin-bottom: 8px; font-size: 1.45rem; }
+    .stay-meta { display: grid; gap: 9px; margin: 18px 0 0; }
+    .stay-meta div { display: grid; grid-template-columns: 88px 1fr; gap: 8px; padding-top: 9px; border-top: 2px dashed rgba(62,58,57,.45); }
+    .stay-meta dt { font-weight: 900; }
+    .stay-meta dd { margin: 0; font-weight: 700; }
+    .tip-card { background: var(--blue); }
+    .tip-card h3 { font-size: 1.45rem; }
+    .tip-card ul { margin: 0; padding-left: 1.3rem; font-weight: 700; }
+
+    .check-card h3 { display: flex; align-items: center; gap: 9px; margin-bottom: 15px; font-size: 1.35rem; }
+    .check-card:nth-child(4n+1) { background: #fff8f5; }
+    .check-card:nth-child(4n+2) { background: #fffaf0; }
+    .check-card:nth-child(4n+3) { background: #f5fbfd; }
+    .check-card:nth-child(4n+4) { background: #f7fbf3; }
+    .check-list { display: grid; gap: 10px; }
+    .check-item {
+      position: relative;
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      align-items: start;
+      gap: 10px;
+      padding: 10px 11px;
+      border: 2px solid var(--ink);
+      border-radius: 15px;
+      background: var(--white);
+      cursor: pointer;
+      user-select: none;
+    }
+    .check-item input {
+      width: 22px;
+      height: 22px;
+      margin: 1px 0 0;
+      accent-color: var(--coral);
+      cursor: pointer;
+    }
+    .check-item span { font-weight: 750; }
+    .check-item:has(input:checked) { background: var(--green); }
+    .check-item:has(input:checked) span { text-decoration: line-through; opacity: .65; }
+    .progress-wrap { margin: 0 0 20px; }
+    .progress-text { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 7px; font-weight: 900; }
+    .progress-track { height: 19px; overflow: hidden; border: var(--line); border-radius: 999px; background: var(--white); }
+    .progress-bar { width: 0; height: 100%; background: var(--coral); border-right: 3px solid var(--ink); transition: width .25s ease; }
+    .reset-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 18px;
+      padding: 9px 14px;
+      border: var(--line);
+      border-radius: 999px;
+      background: var(--white);
+      font-weight: 900;
+      box-shadow: 3px 3px 0 var(--ink);
+      cursor: pointer;
+    }
+    .reset-button:hover { background: var(--yellow); transform: translateY(-1px); }
+
+    .scene-banner {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+      align-items: center;
+      padding: 25px;
+      border: var(--line);
+      border-radius: 38px 31px 42px 34px;
+      background: var(--coral);
+    }
+    .scene-banner h2 { margin-bottom: 8px; font-size: clamp(2rem, 8vw, 3.4rem); line-height: 1.08; }
+    .scene-banner p { margin: 0; font-weight: 750; }
+    .scene-art { border: var(--line); border-radius: 24px; background: var(--paper); overflow: hidden; }
+
+    footer {
+      margin-top: 38px;
+      padding: 36px 16px 42px;
+      border-top: var(--line);
+      text-align: center;
+      background: var(--yellow);
+    }
+    footer strong { display: block; font-size: 1.35rem; }
+    footer p { margin: 5px 0 0; font-weight: 750; }
+
+    @keyframes drift { 0%,100% { transform: translateX(0); } 50% { transform: translateX(13px); } }
+    @keyframes sun-pulse { 0%,100% { transform: scale(.98) rotate(-2deg); } 50% { transform: scale(1.03) rotate(2deg); } }
+    @keyframes tram { 0%,100% { transform: translateX(-4px) rotate(-.5deg); } 50% { transform: translateX(9px) rotate(.5deg); } }
+    @keyframes wave { from { transform: translateX(-2px); } to { transform: translateX(4px); } }
+    @keyframes panel-pop { 0% { opacity: .3; transform: scale(.97) translateY(7px); } 65% { transform: scale(1.015) translateY(-2px); } 100% { opacity: 1; transform: scale(1) translateY(0); } }
+
+    @media (min-width: 720px) {
+      .section { padding: 92px 0; }
+      .hero { grid-template-columns: .9fr 1.1fr; gap: 50px; }
+      .flight-grid, .reservation-grid, .stay-grid { grid-template-columns: repeat(2, 1fr); }
+      .check-grid { grid-template-columns: repeat(2, 1fr); }
+      .itinerary-panel { padding: 30px; }
+      .expense-shell { padding: 28px; }
+      .expense-form { grid-template-columns: 1fr 1.6fr 1fr 1fr auto; align-items: end; }
+      .timeline { margin-left: 25px; }
+      .timeline-item { grid-template-columns: 64px 1fr; gap: 34px; }
+      .timeline::before { left: 72px; }
+      .timeline-card::before { left: -36px; }
+      .scene-banner { grid-template-columns: .8fr 1.2fr; padding: 34px; }
+    }
+    @media (min-width: 980px) {
+      .check-grid { grid-template-columns: repeat(3, 1fr); }
+      .day-tab { flex-basis: 104px; }
+      .nav-links a { padding-inline: 14px; }
+      .expense-tab { flex-basis: 96px; }
+    }
+    @media (max-width: 540px) {
+      :root { --page: min(100% - 24px, 1120px); }
+      .nav-inner { height: 68px; gap: 8px; }
+      .brand span:last-child { display: none; }
+      .section { padding: 58px 0; }
+      .hero { padding-top: 32px; }
+      .hero-art { min-height: 310px; padding: 9px; border-radius: 32px; }
+      .section-heading { align-items: flex-start; flex-direction: column; }
+      .route { gap: 5px; }
+      .flight-card, .stay-card, .check-card, .tip-card { padding: 18px; }
+      .expense-summary { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要內容</a>
+
+  <header class="topbar">
+    <nav class="nav-inner" aria-label="主要導覽">
+      <a class="brand" href="#home" aria-label="回到首頁">
+        <span class="brand-mark" aria-hidden="true">晴</span>
+        <span>岡山，慢慢玩。</span>
+      </a>
+      <div class="nav-links">
+        <a href="#flights">航班</a>
+        <a href="#dining">餐廳</a>
+        <a href="#itinerary">每日行程</a>
+        <a href="#expenses">記帳</a>
+        <a href="#stay">住宿</a>
+        <a href="#before">出發前</a>
+        <a href="#luggage">行李</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="section hero" id="home">
+      <div class="hero-copy">
+        <span class="eyebrow">8 天 7 夜・瀨戶內慢旅行</span>
+        <h1>岡山，<br>慢慢玩。</h1>
+        <p class="hero-subtitle">沿著晴之國的軌道、運河與海風，把岡山城、倉敷老街和瀨戶內小島，收進一段剛剛好的旅程。</p>
+        <div class="countdown" aria-label="出發倒數" aria-live="polite">
+          <div class="count-box"><strong id="countDays">--</strong><span>天</span></div>
+          <div class="count-box"><strong id="countHours">--</strong><span>時</span></div>
+          <div class="count-box"><strong id="countMinutes">--</strong><span>分</span></div>
+          <div class="count-box"><strong id="countSeconds">--</strong><span>秒</span></div>
+        </div>
+        <p class="count-note" id="countMessage">距離 6 月 12 日出發</p>
+      </div>
+
+      <div class="hero-art" aria-label="晴朗太陽、岡山城、沿路行駛的路面電車與倉敷運河手繪插圖">
+        <svg class="hero-svg" viewBox="0 0 660 500" role="img" aria-labelledby="heroArtTitle heroArtDesc">
+          <title id="heroArtTitle">岡山旅行風景插畫</title>
+          <desc id="heroArtDesc">晴朗太陽下有岡山城、沿路行駛的黃色路面電車，以及倉敷運河與小船。</desc>
+          <g fill="none" stroke="#3E3A39" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+            <g transform="translate(505 82)">
+              <g class="sun-rays">
+                <path d="M0-50V-66M0 50v16M-50 0h-16M50 0h16M-35-35l-12-12M35 35l12 12M35-35l12-12M-35 35l-12 12"/>
+                <circle cx="0" cy="0" r="36" fill="#F6D27A"/>
+              </g>
+            </g>
+            <g class="float-cloud" fill="#FFFCF6">
+              <path d="M62 102c-2-20 26-31 40-18 13-29 63-21 62 14 30-5 39 37 7 43H67c-28-5-29-34-5-39Z"/>
+            </g>
+            <path fill="#B9DAA5" d="M15 376c80-39 147-30 212 8 82-57 187-49 258-2 55-28 111-25 160 5v96H15Z"/>
+            <path class="canal-wave" fill="#A8D3E6" d="M14 401c91-24 166-11 244 6 84 18 183 21 387-10v86H14Z"/>
+            <path d="M15 435c98-14 189-5 275 10 95 17 196 15 355-13"/>
+            <path d="M18 465c117-10 208 0 302 12 102 13 207 7 322-12" stroke-width="4"/>
+
+            <g transform="translate(196 110)">
+              <path fill="#3E3A39" d="M32 231h230v55H32Z"/>
+              <path fill="#FFFCF6" d="M51 180h190v54H51Z"/>
+              <path fill="#3E3A39" d="m35 183 111-64 112 64Z"/>
+              <path fill="#FFFCF6" d="M74 128h145v51H74Z"/>
+              <path fill="#3E3A39" d="m60 130 86-53 88 53Z"/>
+              <path fill="#FFFCF6" d="M103 86h87v39h-87Z"/>
+              <path fill="#3E3A39" d="m91 88 55-43 58 43Z"/>
+              <path fill="#F6D27A" d="M141 21h11v37h-11Z"/>
+              <path fill="#F6D27A" d="m146 20 21 10-21 9Z"/>
+              <path d="M89 196v32M130 196v32M172 196v32M214 196v32"/>
+              <path fill="#F6D27A" d="M66 241h30v25H66ZM121 241h30v25h-30ZM176 241h30v25h-30Z"/>
+            </g>
+
+            <path fill="#FFFCF6" d="M8 390c58-14 118-13 180 5v34c-63-14-123-15-180-2Z"/>
+            <path d="M20 407c46-9 96-7 153 5" stroke-width="4" stroke-dasharray="15 12"/>
+
+            <g transform="translate(8 298) scale(.78)">
+              <g class="tram-move">
+                <path fill="#F6D27A" d="M17 24c0-13 10-23 23-23h141c13 0 23 10 23 23v86H17Z"/>
+                <path fill="#FFFCF6" d="M33 18h67v44H33ZM111 18h74v44h-74Z"/>
+                <path d="M103 4v106M17 77h187"/>
+                <circle cx="59" cy="112" r="18" fill="#3E3A39"/>
+                <circle cx="59" cy="112" r="7" fill="#FFFCF6"/>
+                <circle cx="166" cy="112" r="18" fill="#3E3A39"/>
+                <circle cx="166" cy="112" r="7" fill="#FFFCF6"/>
+                <path d="m72 0 26-24h25l24 24"/>
+                <path d="M101-25h43"/>
+              </g>
+            </g>
+
+            <g transform="translate(500 402)">
+              <path fill="#F2A497" d="m0 22 104-3-23 39H26Z"/>
+              <path fill="#FFFCF6" d="M43 18 59-13l19 31Z"/>
+              <path d="M59-12v69" stroke-width="4"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <section class="section" id="flights">
+      <div class="section-heading">
+        <div><span class="section-kicker">FLIGHT NOTES</span><h2>飛往晴之國</h2></div>
+        <p>先把旅行輪廓放進日曆；實際班次與時間，等訂票時再填上。</p>
+      </div>
+      <div class="notice" role="note">
+        <span class="notice-icon" aria-hidden="true">!</span>
+        <span>已依提供資料填入航班編號與起降時間；航廈及臨時異動，仍請以航空公司與電子機票為準。</span>
+      </div>
+      <div class="flight-grid">
+        <article class="flight-card">
+          <div class="flight-top"><span class="tiny-pill">去程航班</span><strong data-trip-date="start">2027/6/12</strong></div>
+          <h3>高雄 → 岡山</h3>
+          <div class="route">
+            <div class="airport"><strong>KHH</strong><small>高雄國際機場</small></div>
+            <div class="plane-line" aria-hidden="true">✈︎</div>
+            <div class="airport"><strong>OKJ</strong><small>岡山桃太郎機場</small></div>
+          </div>
+          <div class="flight-meta">
+            <div><span>航班編號</span><strong>IT262</strong></div>
+            <div><span>出發時間</span><strong>12:40</strong></div>
+            <div><span>抵達時間</span><strong>16:30</strong></div>
+            <div><span>高雄出發航廈</span><strong>國際線航廈</strong></div>
+          </div>
+        </article>
+        <article class="flight-card">
+          <div class="flight-top"><span class="tiny-pill">回程航班</span><strong data-trip-date="end">2027/6/19</strong></div>
+          <h3>岡山 → 高雄</h3>
+          <div class="route">
+            <div class="airport"><strong>OKJ</strong><small>岡山桃太郎機場</small></div>
+            <div class="plane-line" aria-hidden="true">✈︎</div>
+            <div class="airport"><strong>KHH</strong><small>高雄國際機場</small></div>
+          </div>
+          <div class="flight-meta">
+            <div><span>航班編號</span><strong>IT263</strong></div>
+            <div><span>出發時間</span><strong>17:55</strong></div>
+            <div><span>抵達時間</span><strong>20:15</strong></div>
+            <div><span>岡山出發區域</span><strong>國際線區域（1F 報到）</strong></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="dining">
+      <div class="section-heading">
+        <div><span class="section-kicker">DINING RESERVATIONS</span><h2>已訂好的晚餐</h2></div>
+        <p>預約時間先放進行程裡，當天記得提早抵達並出示預約資料。</p>
+      </div>
+      <div class="reservation-grid">
+        <article class="reservation-card">
+          <span class="tiny-pill">6/15・18:30</span>
+          <h3>ゆず庵 岡山大元店</h3>
+          <p>岡山行程結束後的晚餐預約。</p>
+          <dl class="reservation-meta">
+            <div><dt>日期</dt><dd>6 月 15 日</dd></div>
+            <div><dt>時間</dt><dd>18:30</dd></div>
+            <div><dt>預訂平台</dt><dd>EPARK 系統</dd></div>
+            <div><dt>狀態</dt><dd>已預訂</dd></div>
+          </dl>
+        </article>
+        <article class="reservation-card">
+          <span class="tiny-pill">6/17・18:30</span>
+          <h3>牛角 高松レインボー通り店</h3>
+          <p>已完成預約，用餐時間為 2 小時。</p>
+          <dl class="reservation-meta">
+            <div><dt>日期</dt><dd>6 月 17 日</dd></div>
+            <div><dt>時間</dt><dd>18:30–20:30</dd></div>
+            <div><dt>預訂平台</dt><dd>食べログ系統</dd></div>
+            <div><dt>預約編號</dt><dd><strong class="reservation-code">KRQ2JG4XN2</strong></dd></div>
+          </dl>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="itinerary">
+      <div class="section-heading">
+        <div><span class="section-kicker">8 DAYS ITINERARY</span><h2>今天慢慢去哪裡？</h2></div>
+        <p>點選日期切換行程。已提供的實際安排會標上時間，尚未提供的內容則明確標示待補。</p>
+      </div>
+      <div class="day-tabs" id="dayTabs" role="tablist" aria-label="選擇行程日期"></div>
+      <article class="itinerary-panel" id="itineraryPanel" role="tabpanel" tabindex="0" aria-live="polite">
+        <div class="day-title-row">
+          <div><h3 id="dayTitle">載入中</h3><p id="daySubtitle"></p></div>
+          <span class="weather-note" id="dayNote">建議行程</span>
+        </div>
+        <div class="timeline" id="timeline"></div>
+      </article>
+    </section>
+
+    <section class="section" id="expenses">
+      <div class="section-heading">
+        <div><span class="section-kicker">DAILY EXPENSES</span><h2>旅途每日記帳</h2></div>
+        <p>每天分開記錄餐飲、交通與購物支出，自動計算當日與整趟旅行的日幣總額。</p>
+      </div>
+      <div class="notice" role="note">
+        <span class="notice-icon" aria-hidden="true">¥</span>
+        <span>金額以日圓輸入；記帳資料只會儲存在目前使用的瀏覽器中。</span>
+      </div>
+      <div class="expense-shell">
+        <div class="expense-tabs" id="expenseTabs" role="tablist" aria-label="選擇記帳日期"></div>
+        <div class="expense-summary" aria-live="polite">
+          <div class="expense-total-card"><span id="expenseDayLabel">DAY 1 當日支出</span><strong id="expenseDayTotal">¥0</strong></div>
+          <div class="expense-total-card"><span>8 天總支出</span><strong id="expenseTripTotal">¥0</strong></div>
+        </div>
+        <form class="expense-form" id="expenseForm">
+          <div class="expense-field">
+            <label for="expenseCategory">分類</label>
+            <select class="expense-control" id="expenseCategory" name="category">
+              <option>餐飲</option><option>交通</option><option>住宿</option><option>門票</option><option>購物</option><option>其他</option>
+            </select>
+          </div>
+          <div class="expense-field">
+            <label for="expenseItem">項目</label>
+            <input class="expense-control" id="expenseItem" name="item" type="text" maxlength="80" placeholder="例如：拉麵晚餐" required>
+          </div>
+          <div class="expense-field">
+            <label for="expensePayer">付款人</label>
+            <input class="expense-control" id="expensePayer" name="payer" type="text" maxlength="30" placeholder="選填">
+          </div>
+          <div class="expense-field">
+            <label for="expenseAmount">金額（日圓）</label>
+            <input class="expense-control" id="expenseAmount" name="amount" type="number" min="1" step="1" inputmode="numeric" placeholder="0" required>
+          </div>
+          <button class="expense-add" type="submit">＋ 加一筆</button>
+        </form>
+        <div class="expense-table-wrap">
+          <table class="expense-table">
+            <thead><tr><th scope="col">分類</th><th scope="col">項目</th><th scope="col">付款人</th><th scope="col">金額（日圓）</th><th scope="col">操作</th></tr></thead>
+            <tbody id="expenseRows"></tbody>
+            <tfoot><tr><th colspan="3" scope="row">本日合計</th><td id="expenseTableTotal">¥0</td><td></td></tr></tfoot>
+          </table>
+        </div>
+        <div class="expense-footer-actions">
+          <p class="expense-save-note">輸入或修改後會自動儲存。</p>
+          <button class="reset-button" id="clearDayExpenses" type="button">↺ 清除本日記帳</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="stay">
+      <div class="section-heading">
+        <div><span class="section-kicker">STAY & TODO</span><h2>今晚住這裡</h2></div>
+        <p>前段住在大和 Roynet 酒店岡山站前，後段移動到 FAV TAKAMATSU，兩段住宿都已放進行程。</p>
+      </div>
+      <div class="stay-grid">
+        <article class="stay-card">
+          <span class="demo-pill">5 晚・6/12–6/17</span>
+          <h3>大和 Roynet 酒店岡山站前</h3>
+          <p>岡山前段住宿，方便搭乘 JR 前往廣島、倉敷與其他近郊行程。</p>
+          <dl class="stay-meta">
+            <div><dt>入住</dt><dd>2027 年 6 月 12 日・時間待補</dd></div>
+            <div><dt>退房</dt><dd>2027 年 6 月 17 日・時間待補</dd></div>
+            <div><dt>住宿地點</dt><dd>JR 岡山站後樂園口（東口）步行約 1 分鐘</dd></div>
+            <div><dt>官網</dt><dd><a href="https://www.daiwaroynet.jp/okayamaekimae/" target="_blank" rel="noopener noreferrer">查看大和 Roynet 酒店岡山站前</a></dd></div>
+          </dl>
+        </article>
+        <article class="stay-card">
+          <span class="demo-pill">2 晚・6/17–6/19</span>
+          <h3>FAV TAKAMATSU</h3>
+          <p>高松住宿已確認，配合租車、牛角晚餐、鳴門漩渦與回程行程。</p>
+          <dl class="stay-meta">
+            <div><dt>入住</dt><dd>2027 年 6 月 17 日・時間待補</dd></div>
+            <div><dt>最終退房</dt><dd><span data-trip-date="end-long">2027 年 6 月 19 日</span>・11:00</dd></div>
+            <div><dt>住宿地點</dt><dd>高松</dd></div>
+            <div><dt>停車</dt><dd>飯店附停車位・每晚 1,000 日圓</dd></div>
+          </dl>
+        </article>
+      </div>
+      <div class="check-grid" style="margin-top:18px">
+        <article class="check-card">
+          <h3><span aria-hidden="true">✓</span> 旅行待辦</h3>
+          <div class="check-list" data-check-group="todo">
+            <label class="check-item"><input type="checkbox" data-check-id="todo-flight"><span>確認並購買來回機票</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="todo-hotel"><span>確認大和 Roynet 訂房與入住資訊</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="todo-art"><span>確認藝術館預約與休館日</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="todo-pass"><span>比較交通票券與單程票價格</span></label>
+          </div>
+        </article>
+        <article class="check-card">
+          <h3><span aria-hidden="true">⌁</span> 抵達後小任務</h3>
+          <div class="check-list" data-check-group="todo">
+            <label class="check-item"><input type="checkbox" data-check-id="todo-card"><span>準備可搭乘交通的 IC 卡</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="todo-map"><span>領取岡山與瀨戶內交通地圖</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="todo-locker"><span>確認飯店寄放行李方式</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="todo-peach"><span>找一份當季白桃甜點</span></label>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="canalTitle">
+      <div class="scene-banner">
+        <div>
+          <span class="demo-pill">KURASHIKI</span>
+          <h2 id="canalTitle">把步調，留在運河邊。</h2>
+          <p>白壁倉庫、柳樹倒影、小舟和午後甜點，倉敷不需要趕路，留一點空白反而更好玩。</p>
+        </div>
+        <div class="scene-art">
+          <svg viewBox="0 0 640 290" role="img" aria-label="倉敷美觀地區運河與白壁建築插畫">
+            <g fill="none" stroke="#3E3A39" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+              <path fill="#A8D3E6" d="M0 171c144-22 241 12 364 3 93-7 174-31 276-16v132H0Z"/>
+              <path class="canal-wave" d="M16 213c85-12 177 9 264 6 132-4 227-30 344-15M31 256c126-12 226 16 342 7 94-8 160-25 238-18" stroke-width="3"/>
+              <g fill="#FFFCF6">
+                <path d="M25 96h144v80H25Z"/>
+                <path d="m18 98 79-44 81 44Z" fill="#3E3A39"/>
+                <path d="M176 75h148v101H176Z"/>
+                <path d="m166 77 84-50 85 50Z" fill="#3E3A39"/>
+                <path d="M331 105h119v69H331Z"/>
+                <path d="m323 107 66-39 70 39Z" fill="#3E3A39"/>
+              </g>
+              <path d="M53 122h34v54M107 122h34v54M207 105h35v70M262 105h35v70M357 128h29v46M407 128h25v46"/>
+              <g transform="translate(466 95)">
+                <path d="M53 91V20"/>
+                <path fill="#B9DAA5" d="M54 16C17 9 4 40 32 57 2 65 17 103 53 88c28 21 65-6 46-35 21-29-18-60-45-37Z"/>
+                <path d="M55 50c-25-9-38-2-49 5M55 66c24-12 43-8 58 3" stroke-width="3"/>
+              </g>
+              <g transform="translate(238 205)">
+                <path fill="#F2A497" d="m0 14 143-4-27 40H25Z"/>
+                <path d="M73 8V-51"/>
+                <path fill="#FFFCF6" d="M72-46 113 5H72Z"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="before">
+      <div class="section-heading">
+        <div><span class="section-kicker">BEFORE YOU GO</span><h2>出發前，一件件準備</h2></div>
+        <p>打勾後會自動保存在這台裝置，下次打開仍會保留。</p>
+      </div>
+      <div class="progress-wrap" data-progress-for="before">
+        <div class="progress-text"><span>出發前完成度</span><span data-progress-label>0 / 0</span></div>
+        <div class="progress-track" role="progressbar" aria-label="出發前清單完成度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="progress-bar"></div></div>
+      </div>
+      <div class="check-grid">
+        <article class="check-card">
+          <h3>📄 證件與預約</h3>
+          <div class="check-list" data-check-group="before">
+            <label class="check-item"><input type="checkbox" data-check-id="before-passport"><span>護照效期與姓名拼音</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="before-ticket"><span>電子機票與訂房憑證</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="before-entry"><span>確認最新入境規定</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="before-insurance"><span>旅遊保險與緊急聯絡資料</span></label>
+          </div>
+        </article>
+        <article class="check-card">
+          <h3>🚉 交通與網路</h3>
+          <div class="check-list" data-check-group="before">
+            <label class="check-item"><input type="checkbox" data-check-id="before-esim"><span>eSIM／漫遊方案開通</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="before-ic"><span>IC 卡餘額與手機感應設定</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="before-route"><span>收藏機場到岡山站路線</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="before-offline"><span>下載離線地圖與翻譯資料</span></label>
+          </div>
+        </article>
+        <article class="check-card">
+          <h3>🌦️ 最後確認</h3>
+          <div class="check-list" data-check-group="before">
+            <label class="check-item"><input type="checkbox" data-check-id="before-weather"><span>出發前 3 天查看天氣</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="before-open"><span>確認景點營業與休館資訊</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="before-money"><span>準備日幣與可海外使用的卡</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="before-home"><span>安排家中、工作與郵件事項</span></label>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="luggage">
+      <div class="section-heading">
+        <div><span class="section-kicker">PACK LIGHT</span><h2>帶剛剛好的行李</h2></div>
+        <p>六月可能遇到梅雨，輕便雨具與好走的鞋，比多帶一套衣服更重要。</p>
+      </div>
+      <div class="progress-wrap" data-progress-for="luggage">
+        <div class="progress-text"><span>行李完成度</span><span data-progress-label>0 / 0</span></div>
+        <div class="progress-track" role="progressbar" aria-label="行李清單完成度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="progress-bar"></div></div>
+      </div>
+      <div class="check-grid">
+        <article class="check-card">
+          <h3>👕 衣物</h3>
+          <div class="check-list" data-check-group="luggage">
+            <label class="check-item"><input type="checkbox" data-check-id="lug-tops"><span>透氣上衣與替換衣物</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="lug-jacket"><span>薄外套／防曬罩衫</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="lug-shoes"><span>好走且防滑的鞋</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="lug-sleep"><span>睡衣、內著與襪子</span></label>
+          </div>
+        </article>
+        <article class="check-card">
+          <h3>☂️ 雨天與戶外</h3>
+          <div class="check-list" data-check-group="luggage">
+            <label class="check-item"><input type="checkbox" data-check-id="lug-umbrella"><span>折傘或輕量雨衣</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="lug-bag"><span>防水袋／夾鏈袋</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="lug-sun"><span>防曬、帽子與太陽眼鏡</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="lug-towel"><span>小毛巾與環保水瓶</span></label>
+          </div>
+        </article>
+        <article class="check-card">
+          <h3>🔌 3C 與隨身</h3>
+          <div class="check-list" data-check-group="luggage">
+            <label class="check-item"><input type="checkbox" data-check-id="lug-phone"><span>手機、充電線與豆腐頭</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="lug-power"><span>行動電源（放隨身行李）</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="lug-meds"><span>常備藥與個人用品</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="lug-space"><span>預留白桃與伴手禮空間</span></label>
+          </div>
+        </article>
+      </div>
+      <button class="reset-button" id="resetChecks" type="button">↺ 清除所有勾選</button>
+    </section>
+  </main>
+
+  <footer>
+    <strong>岡山，慢慢玩。</strong>
+    <p>8 天 7 夜示範行程・日期、航班、住宿與營業資訊請於出發前再次確認。</p>
+  </footer>
+
+  <noscript>
+    <div class="notice" style="margin:16px">此頁面的日期切換、倒數與清單保存需要啟用 JavaScript。</div>
+  </noscript>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const itinerary = [
+        {
+          day: 1, month: 6, date: 12, title: '抵達岡山，先和城市打招呼', subtitle: '機場 → 岡山站 → 晚餐休息', note: '16:30 抵達',
+          items: [
+            ['16:30', '抵達岡山桃太郎機場', 'IT262 抵達，完成入境與領取行李後，再依現場資訊搭乘機場巴士。', '巴士', 'bus', false],
+            ['18:00', '前往岡山站・住宿寄放行李', '機場巴士至岡山站，再步行前往住宿；實際時間依通關與車況調整。', '巴士＋步行', 'bus', false],
+            ['19:30', '岡山站周邊晚餐', '抵達日不安排遠距景點，找一間順眼的小店，早點回住宿休息。', '步行', 'walk', false]
+          ]
+        },
+        {
+          day: 2, month: 6, date: 13, title: '使用 JR PASS 前往廣島', subtitle: '岡山 → 廣島一日行程', note: 'JR PASS 移動日',
+          items: [
+            ['早上', '使用 JR PASS 前往廣島', '從岡山搭乘 JR 前往廣島，實際搭乘車次與時間待補。', 'JR PASS', 'train', false],
+            ['上午', '廣島行程', '已確認前往廣島，實際造訪景點可再補上。', '步行＋JR', 'train', false],
+            ['中午', '牡蠣屋', '6/13 中午在牡蠣屋用餐，實際抵達時間待補。', '步行', 'walk', false],
+            ['傍晚', '搭乘 JR 返回', '回程車次與抵達時間待補。', 'JR PASS', 'train', false]
+          ]
+        },
+        {
+          day: 3, month: 6, date: 14, title: '神戶動物園與燒肉晚餐', subtitle: '岡山 → 神戶動物園 → 神戶燒肉 → 岡山', note: '動物園與燒肉店名待確認',
+          items: [
+            ['早上', '從岡山前往神戶', '搭乘 JR 前往神戶，實際車次與下車站待補。', 'JR PASS', 'train', false],
+            ['上午', '神戶動物園', '抵達後進入園區參觀，正式園名與入園時間待確認。', '電車＋步行', 'train', true],
+            ['中午', '動物園園內午餐', '中餐直接在動物園裡面解決，餐廳與餐點待補。', '園內步行', 'walk', false],
+            ['下午', '繼續逛動物園', '依園區表演、餵食活動與閉園時間彈性安排。', '園內步行', 'walk', false],
+            ['晚上', '神戶燒肉晚餐', '在神戶吃燒肉，餐廳名稱與用餐時間待補。', '電車＋步行', 'train', false],
+            ['晚餐後', '返回岡山住宿', '搭乘 JR 返回岡山站旁的大和 Roynet 酒店。', 'JR PASS', 'train', false]
+          ]
+        },
+        {
+          day: 4, month: 6, date: 15, title: '姬路城與生活雜貨採買', subtitle: '岡山 → 姬路城 → 漢堡排 → 3COINS・Seria → 岡山', note: '實際行程',
+          items: [
+            ['早上', '從岡山前往姬路', '搭乘 JR 前往姬路，實際車次與出發時間待補。', 'JR', 'train', false],
+            ['上午', '姬路城', '前往姬路城參觀，實際入城與停留時間待補。', '步行', 'walk', true],
+            ['中午', '漢堡排午餐', '午餐吃漢堡排，餐廳名稱與用餐時間待補。', '步行', 'walk', false],
+            ['下午', '3COINS・Seria 採購', '下午前往 3COINS 和 Seria 採買生活雜貨。', '步行', 'walk', false],
+            ['傍晚', '返回岡山', '搭乘 JR 返回岡山，預留前往晚餐餐廳的時間。', 'JR', 'train', false],
+            ['18:30', 'ゆず庵 岡山大元店', '已透過 EPARK 系統預訂，請提早抵達並出示預約資料。', '已預約', 'walk', false]
+          ]
+        },
+        {
+          day: 5, month: 6, date: 16, title: '倉敷散步與 OUTLET', subtitle: '倉敷 → OUTLET → 拉麵晚餐', note: '實際行程',
+          items: [
+            ['上午', '前往倉敷', '從岡山前往倉敷，實際出發時間與交通方式待補。', 'JR', 'train', false],
+            ['上午', '倉敷散步', '走訪倉敷街區，實際景點與停留時間待補。', '步行', 'walk', true],
+            ['下午', '倉敷 OUTLET', '下午前往 OUTLET 逛街與採買。', '步行', 'walk', false],
+            ['晚上', '拉麵晚餐', '晚上吃拉麵，店名與用餐時間待補。', '步行', 'walk', false]
+          ]
+        },
+        {
+          day: 6, month: 6, date: 17, title: '明神丸、取車與高松晚餐', subtitle: '明神丸午餐 → 取車 → FAV TAKAMATSU → 牛角', note: '高松住宿首日',
+          items: [
+            ['中午', '明神丸午餐', '中午前往明神丸用餐，實際分店與時間待補。', '步行', 'walk', false],
+            ['午後', '前往取車', '午餐後辦理取車，租車門市與完成時間待補。', '租車', 'car', false],
+            ['取車後', '入住 FAV TAKAMATSU', '6/17–6/19 入住 FAV TAKAMATSU，先放行李再前往晚餐。', '開車', 'car', false],
+            ['18:30', '牛角 高松レインボー通り店', '已透過食べログ系統預約，用餐時間 2 小時；預約編號 KRQ2JG4XN2。', '已預約', 'walk', false],
+            ['20:30', '用餐結束', '確認返回住宿的交通或自駕路線。', '移動待補', 'bus', false]
+          ]
+        },
+        {
+          day: 7, month: 6, date: 18, title: '鳴門漩渦與漢堡排晚餐', subtitle: '四國自駕 → 鳴門漩渦 → びっくりドンキー', note: '6/18 晚餐已安排',
+          items: [
+            ['上午', '四國上午行程', '上午安排與出發地點待補。', '開車', 'car', false],
+            ['下午', '鳴門漩渦', '下午前往鳴門觀賞漩渦，實際抵達與觀賞時間待補。', '開車', 'car', true],
+            ['傍晚', '返回高松', '依當天交通與潮汐觀賞時間調整回程。', '開車', 'car', false],
+            ['晚上', 'びっくりドンキー 高松春日店', '6/18 晚餐，實際用餐時間待補。<a href="https://www.google.com/search?kgmid=%2Fg%2F11b7q8c6vv" target="_blank" rel="noopener noreferrer">查看地圖</a>', '開車', 'car', false]
+          ]
+        },
+        {
+          day: 8, month: 6, date: 19, title: '烏龍麵、呆呆獸公園與回程', subtitle: '退房 → 呆呆獸公園 → 岡山還車 → 機場', note: '11:00 退房',
+          items: [
+            ['早上', '手打十段うどんバカ一代', '6/19 早餐吃烏龍麵，用餐時間待補。', '開車／步行', 'car', false],
+            ['11:00', '退房', '整理行李並辦理退房。', '步行', 'walk', false],
+            ['中午', '呆呆獸公園（ヤドン公園）', '退房後前往呆呆獸公園，實際抵達時間待補。', '開車', 'car', true],
+            ['午後', '開車返回岡山・還車', '從四國開車回岡山，完成還車後再前往岡山桃太郎機場。', '開車', 'car', false],
+            ['17:55', 'IT263 自岡山起飛', '確認行李重量、液體與電池規定；最終起飛資訊以電子機票為準。', '飛機', 'ferry', false],
+            ['20:15', '抵達高雄國際機場', '領取行李後平安回家。岡山，またね！', '步行', 'walk', false]
+          ]
+        }
+      ];
+
+      const storageKey = 'okayama-slow-trip-v1';
+      const expenseStorageKey = 'okayama-trip-expenses-v1';
+      const expenseCategories = ['餐飲', '交通', '住宿', '門票', '購物', '其他'];
+      const tabList = document.getElementById('dayTabs');
+      const panel = document.getElementById('itineraryPanel');
+      const timeline = document.getElementById('timeline');
+      const expenseTabs = document.getElementById('expenseTabs');
+      const expenseRows = document.getElementById('expenseRows');
+      const expenseForm = document.getElementById('expenseForm');
+      let activeExpenseDay = 0;
+      let expenseRecords = [];
+      let countdownTimer;
+
+      const tripYear = 2027;
+
+      const weekday = (year, month, day) => new Intl.DateTimeFormat('zh-TW', { weekday: 'short' }).format(new Date(year, month - 1, day));
+
+      function renderTabs() {
+        tabList.innerHTML = itinerary.map((item, index) => `
+          <button class="day-tab" type="button" role="tab" id="tab-${index}" aria-controls="itineraryPanel" aria-selected="${index === 0}" tabindex="${index === 0 ? 0 : -1}" data-day-index="${index}">
+            <span>DAY ${item.day}</span><strong>${item.month}/${item.date}</strong><small>${weekday(tripYear, item.month, item.date)}</small>
+          </button>`).join('');
+      }
+
+      function renderDay(index, shouldFocus = false) {
+        const item = itinerary[index];
+        const tabs = [...document.querySelectorAll('.day-tab')];
+        tabs.forEach((tab, tabIndex) => {
+          const active = tabIndex === index;
+          tab.setAttribute('aria-selected', String(active));
+          tab.tabIndex = active ? 0 : -1;
+        });
+        document.getElementById('dayTitle').textContent = `DAY ${item.day}｜${item.title}`;
+        document.getElementById('daySubtitle').textContent = item.subtitle;
+        document.getElementById('dayNote').textContent = item.note;
+        timeline.innerHTML = item.items.map(([time, title, description, transport, transportClass, must]) => `
+          <div class="timeline-item">
+            <div class="time">${time}</div>
+            <div class="timeline-card">
+              <h4>${title}</h4>
+              <p>${description}</p>
+              <div class="tag-row">
+                <span class="transport-tag tag-${transportClass}">${transport}</span>
+                ${must ? '<span class="must-tag">★ 必去</span>' : ''}
+              </div>
+            </div>
+          </div>`).join('');
+        panel.classList.remove('is-changing');
+        void panel.offsetWidth;
+        panel.classList.add('is-changing');
+        if (shouldFocus) panel.focus({ preventScroll: true });
+      }
+
+      tabList.addEventListener('click', event => {
+        const button = event.target.closest('.day-tab');
+        if (!button) return;
+        renderDay(Number(button.dataset.dayIndex), false);
+      });
+
+      tabList.addEventListener('keydown', event => {
+        if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(event.key)) return;
+        const tabs = [...document.querySelectorAll('.day-tab')];
+        const current = tabs.findIndex(tab => tab.getAttribute('aria-selected') === 'true');
+        let next = current;
+        if (event.key === 'ArrowRight') next = (current + 1) % tabs.length;
+        if (event.key === 'ArrowLeft') next = (current - 1 + tabs.length) % tabs.length;
+        if (event.key === 'Home') next = 0;
+        if (event.key === 'End') next = tabs.length - 1;
+        event.preventDefault();
+        renderDay(next);
+        tabs[next].focus();
+      });
+
+      function updateDates() {
+        document.querySelectorAll('[data-trip-date="start"]').forEach(el => el.textContent = '2027/6/12');
+        document.querySelectorAll('[data-trip-date="end"]').forEach(el => el.textContent = '2027/6/19');
+        document.querySelectorAll('[data-trip-date="start-long"]').forEach(el => el.textContent = '2027 年 6 月 12 日');
+        document.querySelectorAll('[data-trip-date="end-long"]').forEach(el => el.textContent = '2027 年 6 月 19 日');
+      }
+
+      function updateCountdown() {
+        const start = new Date(tripYear, 5, 12, 0, 0, 0);
+        const end = new Date(tripYear, 5, 20, 0, 0, 0);
+        const now = new Date();
+        const parts = ['countDays', 'countHours', 'countMinutes', 'countSeconds'].map(id => document.getElementById(id));
+        if (now >= end) {
+          parts.forEach(part => part.textContent = '00');
+          document.getElementById('countMessage').textContent = '旅程已結束，期待下一次出發。';
+          return;
+        }
+        if (now >= start) {
+          const currentDay = Math.min(8, Math.floor((now - start) / 86400000) + 1);
+          parts.forEach(part => part.textContent = '00');
+          document.getElementById('countMessage').textContent = `旅程進行中｜今天是 DAY ${currentDay}`;
+          return;
+        }
+        const diff = start - now;
+        const days = Math.floor(diff / 86400000);
+        const hours = Math.floor(diff / 3600000) % 24;
+        const minutes = Math.floor(diff / 60000) % 60;
+        const seconds = Math.floor(diff / 1000) % 60;
+        [days, hours, minutes, seconds].forEach((value, index) => parts[index].textContent = String(value).padStart(2, '0'));
+        document.getElementById('countMessage').textContent = '距離 6 月 12 日出發';
+      }
+
+      const escapeHtml = value => String(value).replace(/[&<>'"]/g, character => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#039;', '"': '&quot;'
+      })[character]);
+
+      const formatYen = value => `¥${new Intl.NumberFormat('ja-JP').format(Math.round(Number(value) || 0))}`;
+
+      function loadExpenses() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(expenseStorageKey));
+          expenseRecords = Array.isArray(saved) ? saved.filter(record =>
+            record && Number.isInteger(record.day) && record.day >= 0 && record.day < itinerary.length
+          ) : [];
+        } catch (error) {
+          expenseRecords = [];
+        }
+      }
+
+      function saveExpenses() {
+        try { localStorage.setItem(expenseStorageKey, JSON.stringify(expenseRecords)); } catch (error) {}
+      }
+
+      function renderExpenseTabs() {
+        expenseTabs.innerHTML = itinerary.map((item, index) => `
+          <button class="expense-tab" type="button" role="tab" aria-selected="${index === activeExpenseDay}" tabindex="${index === activeExpenseDay ? 0 : -1}" data-expense-day="${index}">
+            <span>DAY ${item.day}</span><small>${item.month}/${item.date}</small>
+          </button>`).join('');
+      }
+
+      function expenseDayTotal(dayIndex) {
+        return expenseRecords
+          .filter(record => record.day === dayIndex)
+          .reduce((total, record) => total + Math.max(0, Number(record.amount) || 0), 0);
+      }
+
+      function renderExpenseSummary() {
+        const day = itinerary[activeExpenseDay];
+        const dayTotal = expenseDayTotal(activeExpenseDay);
+        const tripTotal = expenseRecords.reduce((total, record) => total + Math.max(0, Number(record.amount) || 0), 0);
+        document.getElementById('expenseDayLabel').textContent = `DAY ${day.day}・${day.month}/${day.date} 當日支出`;
+        document.getElementById('expenseDayTotal').textContent = formatYen(dayTotal);
+        document.getElementById('expenseTripTotal').textContent = formatYen(tripTotal);
+        document.getElementById('expenseTableTotal').textContent = formatYen(dayTotal);
+      }
+
+      function renderExpenseRows() {
+        const dayRecords = expenseRecords.filter(record => record.day === activeExpenseDay);
+        if (!dayRecords.length) {
+          expenseRows.innerHTML = '<tr><td class="expense-empty" colspan="5">這一天還沒有記帳，先新增第一筆吧！</td></tr>';
+          renderExpenseSummary();
+          return;
+        }
+        expenseRows.innerHTML = dayRecords.map(record => `
+          <tr data-expense-id="${escapeHtml(record.id)}">
+            <td><select class="expense-control" data-expense-field="category" aria-label="支出分類">${expenseCategories.map(category => `<option${record.category === category ? ' selected' : ''}>${category}</option>`).join('')}</select></td>
+            <td><input class="expense-control" data-expense-field="item" aria-label="支出項目" maxlength="80" value="${escapeHtml(record.item)}"></td>
+            <td><input class="expense-control" data-expense-field="payer" aria-label="付款人" maxlength="30" value="${escapeHtml(record.payer || '')}" placeholder="選填"></td>
+            <td><input class="expense-control expense-amount" data-expense-field="amount" aria-label="支出金額（日圓）" type="number" min="0" step="1" inputmode="numeric" value="${Math.max(0, Math.round(Number(record.amount) || 0))}"></td>
+            <td><button class="expense-delete" type="button" data-delete-expense>刪除</button></td>
+          </tr>`).join('');
+        renderExpenseSummary();
+      }
+
+      function setExpenseDay(index, shouldFocus = false) {
+        activeExpenseDay = index;
+        renderExpenseTabs();
+        renderExpenseRows();
+        if (shouldFocus) expenseTabs.querySelector(`[data-expense-day="${index}"]`).focus();
+      }
+
+      expenseTabs.addEventListener('click', event => {
+        const button = event.target.closest('[data-expense-day]');
+        if (!button) return;
+        setExpenseDay(Number(button.dataset.expenseDay));
+      });
+
+      expenseTabs.addEventListener('keydown', event => {
+        if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(event.key)) return;
+        let next = activeExpenseDay;
+        if (event.key === 'ArrowRight') next = (activeExpenseDay + 1) % itinerary.length;
+        if (event.key === 'ArrowLeft') next = (activeExpenseDay - 1 + itinerary.length) % itinerary.length;
+        if (event.key === 'Home') next = 0;
+        if (event.key === 'End') next = itinerary.length - 1;
+        event.preventDefault();
+        setExpenseDay(next, true);
+      });
+
+      expenseForm.addEventListener('submit', event => {
+        event.preventDefault();
+        const formData = new FormData(expenseForm);
+        const item = String(formData.get('item') || '').trim();
+        const payer = String(formData.get('payer') || '').trim();
+        const category = String(formData.get('category') || '其他');
+        const amount = Math.round(Number(formData.get('amount')) || 0);
+        if (!item || amount < 1) return;
+        expenseRecords.push({
+          id: window.crypto && crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(16).slice(2)}`,
+          day: activeExpenseDay,
+          category: expenseCategories.includes(category) ? category : '其他',
+          item,
+          payer,
+          amount
+        });
+        saveExpenses();
+        expenseForm.reset();
+        document.getElementById('expenseCategory').value = '餐飲';
+        renderExpenseRows();
+        document.getElementById('expenseItem').focus();
+      });
+
+      expenseRows.addEventListener('input', event => {
+        const field = event.target.dataset.expenseField;
+        if (!field) return;
+        const row = event.target.closest('[data-expense-id]');
+        const record = expenseRecords.find(item => item.id === row.dataset.expenseId);
+        if (!record) return;
+        record[field] = field === 'amount' ? Math.max(0, Math.round(Number(event.target.value) || 0)) : event.target.value;
+        saveExpenses();
+        renderExpenseSummary();
+      });
+
+      expenseRows.addEventListener('change', event => {
+        if (!event.target.matches('select[data-expense-field]')) return;
+        const row = event.target.closest('[data-expense-id]');
+        const record = expenseRecords.find(item => item.id === row.dataset.expenseId);
+        if (!record) return;
+        record.category = event.target.value;
+        saveExpenses();
+      });
+
+      expenseRows.addEventListener('click', event => {
+        const button = event.target.closest('[data-delete-expense]');
+        if (!button) return;
+        const row = button.closest('[data-expense-id]');
+        expenseRecords = expenseRecords.filter(record => record.id !== row.dataset.expenseId);
+        saveExpenses();
+        renderExpenseRows();
+      });
+
+      document.getElementById('clearDayExpenses').addEventListener('click', () => {
+        if (!expenseRecords.some(record => record.day === activeExpenseDay)) return;
+        const day = itinerary[activeExpenseDay];
+        const confirmed = window.confirm(`要清除 DAY ${day.day}（${day.month}/${day.date}）的所有記帳嗎？`);
+        if (!confirmed) return;
+        expenseRecords = expenseRecords.filter(record => record.day !== activeExpenseDay);
+        saveExpenses();
+        renderExpenseRows();
+      });
+
+      function loadChecks() {
+        let saved = {};
+        try { saved = JSON.parse(localStorage.getItem(storageKey)) || {}; } catch (error) { saved = {}; }
+        document.querySelectorAll('[data-check-id]').forEach(input => { input.checked = Boolean(saved[input.dataset.checkId]); });
+      }
+
+      function saveChecks() {
+        const state = {};
+        document.querySelectorAll('[data-check-id]').forEach(input => { state[input.dataset.checkId] = input.checked; });
+        localStorage.setItem(storageKey, JSON.stringify(state));
+        updateProgress();
+      }
+
+      function updateProgress() {
+        document.querySelectorAll('[data-progress-for]').forEach(wrapper => {
+          const group = wrapper.dataset.progressFor;
+          const inputs = [...document.querySelectorAll(`[data-check-group="${group}"] input`)];
+          const completed = inputs.filter(input => input.checked).length;
+          const percent = inputs.length ? Math.round(completed / inputs.length * 100) : 0;
+          wrapper.querySelector('[data-progress-label]').textContent = `${completed} / ${inputs.length}`;
+          wrapper.querySelector('.progress-bar').style.width = `${percent}%`;
+          wrapper.querySelector('.progress-track').setAttribute('aria-valuenow', String(percent));
+        });
+      }
+
+      document.addEventListener('change', event => {
+        if (event.target.matches('[data-check-id]')) saveChecks();
+      });
+
+      document.getElementById('resetChecks').addEventListener('click', () => {
+        const confirmed = window.confirm('要清除所有待辦與行李清單的勾選嗎？');
+        if (!confirmed) return;
+        document.querySelectorAll('[data-check-id]').forEach(input => { input.checked = false; });
+        localStorage.removeItem(storageKey);
+        updateProgress();
+      });
+
+      renderTabs();
+      renderDay(0);
+      updateDates();
+      updateCountdown();
+      clearInterval(countdownTimer);
+      countdownTimer = setInterval(updateCountdown, 1000);
+      loadExpenses();
+      renderExpenseTabs();
+      renderExpenseRows();
+      loadChecks();
+      updateProgress();
+    })();
+  </script>
+</body>
+</html>
